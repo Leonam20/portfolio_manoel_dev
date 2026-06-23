@@ -1,0 +1,190 @@
+/* ==========================================================================
+   🎨 DESIGN SYSTEM - FONDS SOMBRE RELAXANT & LUXUEUX
+   ========================================================================== */
+:root {
+    --bg-main: #0b0f19;       /* Fond profond mais doux, non agressif */
+    --bg-surface: #131a2c;    /* Cartes et surfaces surélevées */
+    --accent: #38bdf8;        /* Cyan Tech */
+    --accent-rgb: 56, 189, 248;
+    --whatsapp-color: #25d366;
+    --text-primary: #f1f5f9;  /* Blanc adouci pour soulager les yeux */
+    --text-secondary: #94a3b8;/* Gris ardoise pour les paragraphes */
+    --border: #1e293b;        /* Bordure fine subtile */
+    --radius-lg: 16px;
+    --radius-md: 10px;
+    --shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ==========================================================================
+   🛠️ BASES & RESET
+   ========================================================================== */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; background-color: var(--bg-main); color: var(--text-secondary); }
+body { -webkit-font-smoothing: antialiased; }
+.container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+.container-sm { width: 100%; max-width: 600px; margin: 0 auto; padding: 0 1.5rem; }
+
+/* ==========================================================================
+   🧱 BOUTONS & ELEMENTS UI
+   ========================================================================== */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.8rem 1.6rem;
+    font-weight: 600;
+    font-size: 0.95rem;
+    border-radius: var(--radius-md);
+    text-decoration: none;
+    cursor: pointer;
+    transition: var(--transition);
+    border: none;
+    font-family: inherit;
+}
+.btn-primary { background-color: var(--accent); color: #0b0f19; }
+.btn-primary:hover { background-color: #7dd3fc; transform: translateY(-2px); box-shadow: 0 8px 20px rgba(56, 189, 248, 0.2); }
+.btn-secondary { background-color: transparent; color: var(--text-primary); border: 1px solid var(--border); }
+.btn-secondary:hover { border-color: var(--accent); background-color: rgba(56, 189, 248, 0.03); }
+
+.btn-submit { width: 100%; justify-content: center; background-color: var(--accent); color: #0b0f19; font-size: 1rem; padding: 1rem; }
+.btn-submit.channel-whatsapp { background-color: var(--whatsapp-color); color: #ffffff; }
+.btn-submit.channel-whatsapp:hover { background-color: #22c35e; box-shadow: 0 8px 20px rgba(37, 211, 102, 0.2); }
+
+.section-title { font-size: clamp(1.75rem, 4vw, 2.25rem); color: var(--text-primary); text-align: center; margin-bottom: 3.5rem; font-weight: 700; position: relative; }
+.elementor-icon { vertical-align: middle; }
+
+/* ==========================================================================
+   ⚓ NAVBAR
+   ========================================================================== */
+.navbar { position: fixed; top: 0; left: 0; right: 0; height: 75px; background: rgba(11, 15, 25, 0.75); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); z-index: 100; }
+.nav-container { max-width: 1200px; height: 100%; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 0 2rem; }
+.nav-logo { font-weight: 700; font-size: 1.3rem; color: var(--text-primary); text-decoration: none; letter-spacing: -0.02em; }
+.nav-logo span { color: var(--accent); }
+
+/* ==========================================================================
+   HERO & ASYMMETRIC À PROPOS
+   ========================================================================== */
+.hero { padding: 170px 0 100px 0; background: radial-gradient(circle at 80% 20%, rgba(56, 189, 248, 0.06) 0%, transparent 50%); }
+.hero-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 4rem; align-items: center; }
+.hero-title { font-size: clamp(2.5rem, 5vw, 4rem); color: var(--text-primary); font-weight: 700; line-height: 1.15; letter-spacing: -0.03em; margin-bottom: 1.5rem; }
+.hero-subtitle { font-size: 1.15rem; line-height: 1.6; color: var(--text-secondary); margin-bottom: 1.5rem; }
+.hero-tagline { font-size: 0.9rem; color: var(--accent); font-weight: 500; margin-bottom: 2.5rem; opacity: 0.9; }
+.hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+.hero-visual { display: flex; justify-content: center; position: relative; }
+.avatar-wrapper { width: 350px; height: 450px; position: relative; border-radius: var(--radius-lg); overflow: hidden; border: 2px solid var(--border); box-shadow: var(--shadow); animation: pulse-glow 4s infinite ease-in-out; }
+.avatar-img { width: 100%; height: 100%; object-fit: cover; }
+.avatar-fallback { display: none; width: 100%; height: 100%; background: var(--bg-surface); color: var(--accent); font-size: 6rem; font-weight: 700; align-items: center; justify-content: center; }
+
+@keyframes pulse-glow {
+    0%, 100% { box-shadow: 0 0 0 0px rgba(56, 189, 248, 0.15), var(--shadow); border-color: var(--border); }
+    50% { box-shadow: 0 0 25px 6px rgba(56, 189, 248, 0.25), var(--shadow); border-color: var(--accent); }
+}
+
+/* ==========================================================================
+   🧰 STACK TECHNIQUE
+   ========================================================================== */
+.stack-section { padding: 90px 0; background-color: rgba(19, 26, 44, 0.4); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.stack-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 1.5rem; }
+.stack-card { background: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 1.5rem; display: flex; align-items: center; gap: 1.2rem; transition: var(--transition); }
+.stack-card:hover { transform: translateY(-3px); border-color: rgba(56, 189, 248, 0.4); box-shadow: var(--shadow); }
+.stack-card i { font-size: 2.2rem; width: 2.2rem; text-align: center; }
+.stack-card span { font-weight: 600; color: var(--text-primary); font-size: 1.05rem; }
+
+/* ==========================================================================
+   🖼️ PORTFOLIO GRID
+   ========================================================================== */
+.portfolio-section { padding: 110px 0; }
+.portfolio-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 2.5rem; }
+.project-card { background: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; cursor: pointer; box-shadow: var(--shadow); transition: var(--transition); }
+.project-card:hover { transform: translateY(-5px); border-color: rgba(56, 189, 248, 0.3); }
+.project-cover { position: relative; height: 230px; background-color: #161f33; overflow: hidden; border-bottom: 1px solid var(--border); }
+.project-cover img { width: 100%; height: 100%; object-fit: cover; transition: var(--transition); }
+.project-card:hover .project-cover img { transform: scale(1.04); }
+.project-placeholder-img { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; background: #161f33; color: var(--text-secondary); font-size: 3rem; }
+.project-info { padding: 1.75rem; }
+.project-cat { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; color: var(--accent); letter-spacing: 0.08em; margin-bottom: 0.6rem; }
+.project-title { font-size: 1.35rem; font-weight: 700; color: var(--text-primary); margin-bottom: 0.8rem; letter-spacing: -0.01em; }
+.project-desc { font-size: 0.95rem; line-height: 1.6; color: var(--text-secondary); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* ==========================================================================
+   💬 SECTION CONTACT & SWITCH DUAL-CANAL
+   ========================================================================== */
+.contact-section { padding: 110px 0; background-color: rgba(19, 26, 44, 0.2); border-top: 1px solid var(--border); }
+.contact-header { text-align: center; margin-bottom: 3rem; }
+.channel-switch { display: flex; background: var(--bg-surface); padding: 5px; border-radius: var(--radius-md); border: 1px solid var(--border); margin-bottom: 3rem; }
+.channel-btn { flex: 1; display: flex; align-items: center; justify-content: center; gap: 0.6rem; padding: 0.9rem; background: transparent; border: none; font-family: inherit; font-size: 0.95rem; font-weight: 600; color: var(--text-secondary); cursor: pointer; border-radius: calc(var(--radius-md) - 2px); transition: var(--transition); }
+.channel-btn.active { background: var(--bg-main); color: var(--text-primary); }
+.channel-btn[data-channel="whatsapp"].active { color: var(--whatsapp-color); }
+
+.contact-form { display: flex; flex-direction: column; gap: 1.75rem; }
+.form-group { display: flex; flex-direction: column; gap: 0.6rem; }
+.form-group label { font-size: 0.85rem; font-weight: 600; color: var(--text-primary); letter-spacing: 0.02em; }
+.form-group input, .form-group select, .form-group textarea { padding: 0.9rem 1.1rem; font-family: inherit; font-size: 1rem; background: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius-md); color: var(--text-primary); transition: var(--transition); }
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15); }
+.form-group.invalid input, .form-group.invalid select, .form-group.invalid textarea { border-color: #f87171; background-color: rgba(248, 113, 113, 0.02); }
+.error-msg { display: none; font-size: 0.8rem; color: #f87171; font-weight: 500; }
+.form-group.invalid .error-msg { display: block; }
+.form-success { display: none; text-align: center; padding: 1rem; background: rgba(34, 197, 94, 0.1); border: 1px solid rgba(34, 197, 94, 0.2); color: #4ade80; border-radius: var(--radius-md); font-weight: 600; }
+
+/* ==========================================================================
+   🖼️ MODALE PREMIUM & MULTI-IMAGES CAROUSEL
+   ========================================================================== */
+.modal { position: fixed; top: 0; left: 0; right: 0; bottom: 0; display: flex; align-items: center; justify-content: center; z-index: 1000; opacity: 0; pointer-events: none; transition: opacity 0.3s ease; }
+.modal.active { opacity: 1; pointer-events: auto; }
+.modal-overlay { position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(5, 8, 15, 0.8); backdrop-filter: blur(16px); }
+.modal-wrapper { position: relative; width: 92%; max-width: 1000px; max-height: 85vh; background: var(--bg-surface); border-radius: var(--radius-lg); box-shadow: 0 25px 60px -15px rgba(0,0,0,0.7); overflow-y: auto; z-index: 1001; transform: translateY(30px); transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1); border: 1px solid var(--border); }
+.modal.active .modal-wrapper { transform: translateY(0); }
+.modal-close { position: absolute; top: 1.25rem; right: 1.25rem; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: var(--bg-main); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; cursor: pointer; color: var(--text-primary); z-index: 1010; transition: var(--transition); }
+.modal-close:hover { background: #f87171; color: #0b0f19; border-color: #f87171; }
+.modal-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; min-height: 520px; }
+
+.modal-media-side { position: relative; background: #0e1422; overflow: hidden; display: flex; align-items: center; border-right: 1px solid var(--border); }
+.carousel { position: relative; width: 100%; height: 100%; min-height: 350px; }
+.carousel-track-container { width: 100%; height: 100%; overflow: hidden; }
+.carousel-track { display: flex; width: 100%; height: 100%; transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+.carousel-slide { flex: 0 0 100%; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
+.carousel-slide img { width: 100%; height: 100%; object-fit: cover; }
+.carousel-btn { position: absolute; top: 50%; transform: translateY(-50%); width: 2.6rem; height: 2.6rem; border-radius: 50%; background: rgba(19, 26, 44, 0.8); border: 1px solid var(--border); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; cursor: pointer; color: var(--text-primary); z-index: 1005; transition: var(--transition); }
+.carousel-btn:hover { background: var(--accent); color: #0b0f19; border-color: var(--accent); }
+.carousel-btn-left { left: 1rem; }
+.carousel-btn-right { right: 1rem; }
+.carousel-nav { position: absolute; bottom: 1.25rem; left: 50%; transform: translateX(-50%); display: flex; gap: 0.5rem; z-index: 1005; }
+.carousel-dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.3); border: none; cursor: pointer; transition: var(--transition); }
+.carousel-dot.active { background: var(--accent); width: 20px; border-radius: 4px; }
+
+.modal-content-side { padding: 3.5rem 3rem; display: flex; flex-direction: column; justify-content: center; }
+.modal-tag { align-self: flex-start; font-size: 0.8rem; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.75rem; }
+.modal-title { font-size: 1.85rem; font-weight: 700; color: var(--text-primary); margin-bottom: 1.75rem; letter-spacing: -0.02em; }
+.modal-body h4, .modal-meta h4 { font-size: 0.85rem; font-weight: 700; text-transform: uppercase; color: var(--text-primary); letter-spacing: 0.08em; margin-bottom: 0.6rem; }
+.modal-body p { font-size: 1rem; line-height: 1.6; margin-bottom: 1.75rem; }
+.tech-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 2.5rem; }
+.tech-tag { padding: 0.3rem 0.8rem; background: var(--bg-main); border: 1px solid var(--border); border-radius: 20px; font-size: 0.85rem; font-weight: 600; color: var(--text-primary); }
+
+/* ==========================================================================
+   🐾 FOOTER ENRICHI
+   ========================================================================== */
+.footer { background: #070a12; color: var(--text-secondary); border-top: 1px solid var(--border); padding: 2rem 0; font-size: 0.95rem; }
+.footer-content { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1.5rem; }
+.footer-socials { display: flex; gap: 1.25rem; }
+.footer-socials a { color: var(--text-secondary); font-size: 1.4rem; transition: var(--transition); text-decoration: none; }
+.footer-socials a:hover { color: var(--accent); transform: translateY(-2px); }
+
+/* ==========================================================================
+   📱 MEDIA QUERIES (RESPONSIVE CHIRURGICAL)
+   ========================================================================== */
+@media (max-width: 992px) {
+    .hero-grid { grid-template-columns: 1fr; gap: 3rem; text-align: center; }
+    .hero-actions { justify-content: center; }
+    .hero-visual { order: -1; }
+    .avatar-wrapper { width: 240px; height: 240px; }
+    .modal-grid { grid-template-columns: 1fr; }
+    .modal-media-side { border-right: none; border-bottom: 1px solid var(--border); }
+    .carousel { min-height: 280px; }
+    .modal-content-side { padding: 2.5rem 1.75rem; }
+}
+@media (max-width: 576px) {
+    .container { padding: 0 1.25rem; }
+    .footer-content { flex-direction: column; text-align: center; }
+}
